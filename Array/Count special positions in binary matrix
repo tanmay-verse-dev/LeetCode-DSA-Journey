@@ -1,0 +1,29 @@
+class Solution {
+public:
+    int numSpecial(vector<vector<int>>& mat) {
+        int specPos = 0;
+        int m = mat.size();
+        int n = mat[0].size();
+        for(int j=0;j<n;j++){
+            int oneCount=0;
+            int rowidx =-1;
+            for(int i=0;i<m;i++){
+                if(mat[i][j]==1){
+                    oneCount++;
+                    rowidx =i;
+                }   
+            }
+            if(oneCount==1){
+                int rowOne =0;
+                for(int k=0;k<n;k++){
+                    if(mat[rowidx][k]==1)
+                        rowOne++;
+                }
+                if(rowOne==1)
+                    specPos++;
+            }
+        }
+        return specPos;
+        
+    }
+};
