@@ -1,0 +1,28 @@
+class Solution {
+public:
+    int candyDistribution(int numAdults, int numChildren) {
+        int ad = numAdults;
+        int chi = numChildren + 1; 
+        int time = 0;
+        while (chi > 0) {
+            int chsh = 8;
+            int adsh = 4;
+
+            if (ad < 4) {
+                chsh += (4 - ad);
+            }
+            if (chi < 8) {
+                adsh += (8 - chi);
+            }
+            int givch = min(chi, chsh);
+            int givad = min(ad, adsh);
+            if (givch == chi) {
+                return time;
+            }
+            chi -= givch;
+            ad -= givad;
+            time += 5;
+        }
+        return time;
+    }
+};
