@@ -1,0 +1,19 @@
+class Solution {
+public:
+    int minBitFlips(int start, int goal) {
+        int n = start^goal;
+        int flips=0;
+        string bin = "";
+        while(n>0){
+            bin+=to_string(n%2);
+            n/=2;
+        }
+        for(char ch:bin){
+            if(ch=='1'){
+                flips++;
+            }
+        }
+        return flips;
+        
+    }
+};
