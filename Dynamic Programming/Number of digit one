@@ -1,0 +1,21 @@
+class Solution {
+public:
+    int countDigitOne(int n) {
+        if(n==0)
+            return 0;
+        long long count = 0;
+        for(long long i =1;i<=n;i*=10){
+            long long l = n%i;
+            long long c = (n/i)%10;
+            long long h = n/(i*10);
+            if(c==0){
+                count+=h*i;
+            }
+            else if(c==1)
+                count+=h*i+l+1;
+            else
+                count+=(h+1)*i;
+        }
+        return static_cast<int>(count);
+    }
+};
