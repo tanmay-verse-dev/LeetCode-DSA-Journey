@@ -1,0 +1,15 @@
+class Solution {
+public:
+    int numEquivDominoPairs(vector<vector<int>>& dominoes) {
+        int ans = 0;
+        vector<int>count(100,0);
+        for(vector<int>v:dominoes){
+            int x = *min_element(v.begin(),v.end());
+            int y = *max_element(v.begin(),v.end());
+            int key = x*10+y;
+            ans+=count[key];
+            count[key]++;
+        }
+        return ans;
+    }
+};
