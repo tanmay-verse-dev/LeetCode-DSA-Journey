@@ -1,0 +1,20 @@
+class Solution {
+public:
+    vector<int> numberOfPairs(vector<int>& nums) {
+        map<int,int>mp;
+        vector<int>ans;
+        int s = nums.size();
+        for(int i : nums){
+            mp[i]++;
+        }
+        int paired = 0;
+        int unpaired = 0;
+        for(auto i:mp){
+            paired += i.second/2;
+            
+        }
+        ans.push_back(paired);
+        ans.push_back(s-2*paired);
+        return ans;
+    }
+};
