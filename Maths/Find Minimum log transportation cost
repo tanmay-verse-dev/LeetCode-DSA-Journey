@@ -1,0 +1,12 @@
+class Solution {
+public:
+    long long minCuttingCost(int n, int m, int k) {
+        //int cost = 0;
+        if(n<=k && m<=k) return 0;
+        else if(n>k && m>k) return 0;
+        int great = n>k?n:m;
+        int l1 = k;
+        int l2 = great-l1;
+        return 1LL*l1*l2;
+    }
+};
