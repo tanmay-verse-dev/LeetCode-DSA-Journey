@@ -1,0 +1,16 @@
+class Solution {
+public:
+    int numberOfChild(int n, int k) {
+        int p =0;
+        int d =1;
+        int temp =0;
+        while(temp<k){
+            p+=d;
+            if(p==n-1 || p==0){
+                d*=(-1);
+            }
+            temp++;
+        }
+        return p;
+    }
+};
